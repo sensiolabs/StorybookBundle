@@ -44,8 +44,8 @@ Create an anonymous `Button` component with the following template:
     label = 'Click me!'
 %}
 
-{% set button = cva({
-    base: 'focus:ring-4 rounded-lg ',
+{% set button = html_cva(
+    base: 'focus:ring-4 rounded-lg',
     variants: {
         variant: {
             primary: 'text-white bg-blue-700 hover:bg-blue-800 focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800',
@@ -53,14 +53,14 @@ Create an anonymous `Button` component with the following template:
         },
         size: {
             md: 'px-5 py-2.5 text-sm',
-            lg: 'px-5 py-3 text-base',
+            lg: 'px-5 py-3 text-base'
         }
     },
-    defaultVariants: {
+    default_variant: {
         variant: 'primary',
-        size: 'md',
+        size: 'md'
     }
-}) %}
+) %}
 
 <button type="button" class="{{ button.apply({variant, size}, attributes.render('class')) }}" {{ attributes }}>
     {{ label }}
@@ -68,7 +68,7 @@ Create an anonymous `Button` component with the following template:
 
 ```
 
-This component uses the [`cva`](https://symfony.com/bundles/ux-twig-component/current/index.html#component-with-complex-variants-cva) function to handle different variants for size and color.
+This component uses the [`html_cva`](https://symfony.com/bundles/ux-twig-component#class-variant-authority) function to handle different variants for size and color.
 
 Then create a story for this component:
 
